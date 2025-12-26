@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Pro - Hospital Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+        <!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="logo">
+            <i class="fas fa-hospital-alt"></i>
+            <span>Luxcare</span>
+        </div>
+        
+        <!-- Hamburger Menu Button (Mobile) -->
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Desktop Navigation -->
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Hospitals.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitals</a></li>
+                <li><a href="Services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                <li><a href="Doctors.html" class="nav-link"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a href="Booking Appointment.html" class="nav-link"><i class="fas fa-calendar-check"></i> Booking</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+            <ul>
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Hospitals.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitals</a></li>
+                <li><a href="Services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                <li><a href="Doctors.html" class="nav-link"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a href="Booking Appointment.html" class="nav-link"><i class="fas fa-calendar-check"></i> Booking</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+            <div class="mobile-auth">
+                <button class="btn btn-outline" style="width: 100%; margin-bottom: 10px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="auth-buttons">
+                <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Top Doctors</h2>
+                <p>Book appointments with experienced and qualified medical professionals</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <span class="doctor-speciality">Cardiologist • 15 Years Experience</span>
+                        <p>Specialized in cardiology and heart diseases treatment. Available for consultations.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <span class="doctor-speciality">Neurologist • 12 Years Experience</span>
+                        <p>Specialized in neurological disorders and brain health. Expert in stroke management.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L3Jhd3BpeGVsb2ZmaWNlMV9waG90b2dyYXBoeV9vZl9hbl9zb3V0aF9pbmRpYW5fd29tZW5fYXNfYV9kb2N0b19kMzAxMDM3Zi03MDUzLTQxNDAtYmYyZS1lZDFlYWE0YTM3NDRfMS5qcGc.jpg');"></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Emily Rodriguez</h3>
+                        <span class="doctor-speciality">Pediatrician • 10 Years Experience</span>
+                        <p>Expert in child healthcare and development. Special focus on preventive pediatrics.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;">Book Appointment</button>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1618498082410-b4aa22193b38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="doctor-info">
+                        <h3>Dr. James Wilson</h3>
+                        <span class="doctor-speciality">Orthopedic Surgeon • 18 Years Experience</span>
+                        <p>Specialized in bone and joint surgeries. Expert in sports injuries and joint replacement.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;">Book Appointment</button>
+                    </div>
+                </div>
+                <!-- New Doctor 1 -->
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Lisa Anderson</h3>
+                        <span class="doctor-speciality">Dermatologist • 8 Years Experience</span>
+                        <p>Specialized in skin care, cosmetic procedures, and treatment of skin diseases.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;">Book Appointment</button>
+                    </div>
+                </div>
+                <!-- New Doctor 2 -->
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Robert Kim</h3>
+                        <span class="doctor-speciality">General Surgeon • 14 Years Experience</span>
+                        <p>Expert in surgical procedures, laparoscopic surgeries, and post-operative care.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;">Book Appointment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>MediCare Pro</h3>
+                    <p>Your trusted platform for booking doctor appointments online. We connect patients with healthcare providers seamlessly.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#hospitals"><i class="fas fa-chevron-right"></i> Hospitals</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#doctors"><i class="fas fa-chevron-right"></i> Find Doctors</a></li>
+                        <li><a href="#booking"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Departments</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Pediatrics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dermatology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Medical Street, Health City</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@medicarepro.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 8:00 PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MediCare Pro Hospital Booking System. All rights reserved. | <a href="#" style="color: #4ecdc4;">Privacy Policy</a> | <a href="#" style="color: #4ecdc4;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js">
+      
+    </script>
+</body>
+</html>

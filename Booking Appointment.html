@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Pro - Hospital Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+        <!-- Header -->
+   <header>
+    <div class="container header-container">
+        <div class="logo">
+            <i class="fas fa-hospital-alt"></i>
+            <span>Luxcare</span>
+        </div>
+        
+        <!-- Hamburger Menu Button (Mobile) -->
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Desktop Navigation -->
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Hospitals.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitals</a></li>
+                <li><a href="Services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                <li><a href="Doctors.html" class="nav-link"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a href="Booking Appointment.html" class="nav-link"><i class="fas fa-calendar-check"></i> Booking</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+            <ul>
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Hospitals.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitals</a></li>
+                <li><a href="Services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                <li><a href="Doctors.html" class="nav-link"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a href="Booking Appointment.html" class="nav-link"><i class="fas fa-calendar-check"></i> Booking</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+            <div class="mobile-auth">
+                <button class="btn btn-outline" style="width: 100%; margin-bottom: 10px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="auth-buttons">
+                <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Appointment</h2>
+                <p>Fill in the details below to schedule your appointment with a doctor</p>
+            </div>
+            <div class="booking-container">
+                <div class="booking-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <p>Select Hospital & Doctor</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <p>Choose Date & Time</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <p>Confirm Booking</p>
+                    </div>
+                </div>
+                <div class="booking-form">
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="hospital">Select Hospital</label>
+                                <select id="hospital" class="form-control" required>
+                                    <option value="">Select Hospital</option>
+                                    <option value="city_general">City General Hospital</option>
+                                    <option value="medicare_central">MediCare Central</option>
+                                    <option value="sunrise_medical">Sunrise Medical Center</option>
+                                    <option value="westside_clinic">Westside Clinic</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" class="form-control" required>
+                                    <option value="">Select Department</option>
+                                    <option value="cardiology">Cardiology</option>
+                                    <option value="neurology">Neurology</option>
+                                    <option value="pediatrics">Pediatrics</option>
+                                    <option value="orthopedics">Orthopedics</option>
+                                    <option value="dermatology">Dermatology</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="doctor">Select Doctor</label>
+                                <select id="doctor" class="form-control" required>
+                                    <option value="">Select Doctor</option>
+                                    <option value="dr_sarah">Dr. Sarah Johnson - Cardiologist</option>
+                                    <option value="dr_michael">Dr. Michael Chen - Neurologist</option>
+                                    <option value="dr_emily">Dr. Emily Rodriguez - Pediatrician</option>
+                                    <option value="dr_james">Dr. James Wilson - Orthopedic Surgeon</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Appointment Date</label>
+                                <input type="date" id="appointmentDate" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Preferred Time</label>
+                                <select id="appointmentTime" class="form-control" required>
+                                    <option value="">Select Time</option>
+                                    <option value="morning">Morning (9 AM - 12 PM)</option>
+                                    <option value="afternoon">Afternoon (1 PM - 4 PM)</option>
+                                    <option value="evening">Evening (5 PM - 8 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="symptoms">Symptoms / Reason for Visit</label>
+                            <textarea id="symptoms" class="form-control" rows="4" placeholder="Briefly describe your symptoms or reason for the appointment"></textarea>
+                        </div>
+                        <div class="form-group" style="text-align: center; margin-top: 40px;">
+                            <button type="submit" class="btn btn-primary" style="padding: 16px 50px; font-size: 1.1rem;">
+                                <i class="fas fa-calendar-check"></i> Book Appointment Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>MediCare Pro</h3>
+                    <p>Your trusted platform for booking doctor appointments online. We connect patients with healthcare providers seamlessly.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#hospitals"><i class="fas fa-chevron-right"></i> Hospitals</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#doctors"><i class="fas fa-chevron-right"></i> Find Doctors</a></li>
+                        <li><a href="#booking"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Departments</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Pediatrics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dermatology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Medical Street, Health City</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@medicarepro.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 8:00 PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MediCare Pro Hospital Booking System. All rights reserved. | <a href="#" style="color: #4ecdc4;">Privacy Policy</a> | <a href="#" style="color: #4ecdc4;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="script.js">
+      
+    </script>
+</body>
+</html>

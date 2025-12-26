@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxCare - Hospital Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <!-- Header -->
+<header>
+    <div class="container header-container">
+        <div class="logo">
+            <i class="fas fa-hospital-alt"></i>
+            <span>LuxCare</span>
+        </div>
+        
+        <!-- Hamburger Menu Button (Mobile) -->
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Desktop Navigation -->
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Hospitals.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitals</a></li>
+                <li><a href="Services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                <li><a href="Doctors.html" class="nav-link"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a href="Booking Appointment.html" class="nav-link"><i class="fas fa-calendar-check"></i> Booking</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+            <ul>
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="Hospitals.html" class="nav-link"><i class="fas fa-hospital"></i> Hospitals</a></li>
+                <li><a href="Services.html" class="nav-link"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                <li><a href="Doctors.html" class="nav-link"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a href="Booking Appointment.html" class="nav-link"><i class="fas fa-calendar-check"></i> Booking</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+            <div class="mobile-auth">
+                <button class="btn btn-outline" style="width: 100%; margin-bottom: 10px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="auth-buttons">
+                <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- Hero Section - Split Layout -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Welcome to luxcare Hospital</h1>
+                <p>Find the best hospitals and doctors near you, check availability, and book appointments instantly. Our platform makes healthcare accessible and convenient for everyone.</p>
+                
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>24/7 Appointment Booking</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100+ Specialist Doctors</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Instant Confirmation</span>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>No Waiting Time</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <button class="btn btn-secondary" style="font-size: 1.1rem; padding: 15px 30px; margin-right: 15px;">
+                        <i class="fas fa-calendar-check"></i> Book Appointment Now
+                    </button>
+                    <button class="btn btn-outline" style="font-size: 1.1rem; padding: 15px 30px;">
+                        <i class="fas fa-play-circle"></i> How it Works
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="C:\Users\Admin\Desktop\vignesh,html\image.png"img>
+        
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section added -->
+<section class="features" id="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose Luxcare ?</h2>
+            <p>Experience healthcare booking like never before</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Instant Booking</h3>
+                <p>Book appointments in under 2 minutes with our streamlined process</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure & Private</h3>
+                <p>Your medical data is encrypted and protected with highest security standards</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h3>Verified Doctors</h3>
+                <p>All doctors are verified with proper credentials and experience checked</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock customer support for any queries or assistance</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section added -->
+<section class="testimonials">
+    <div class="container">
+        <div class="section-title">
+            <h2>What Our Patients Say</h2>
+            <p>Trusted by thousands of satisfied patients</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Booked an emergency appointment within minutes. The doctor was professional and caring. Highly recommended!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/women/65.jpg');"></div>
+                    <div class="author-info">
+                        <h4>Jennifer Lee</h4>
+                        <span>Cardiology Patient</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The digital health records feature saved me from carrying piles of papers. Everything is accessible with one click."</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+                    <div class="author-info">
+                        <h4>Robert Chen</h4>
+                        <span>Regular User</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"As a senior citizen, I find the interface very easy to use. My daughter helped me book my first appointment, now I do it myself!"</p>
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-img" style="background-image: url('https://randomuser.me/api/portraits/women/78.jpg');"></div>
+                    <div class="author-info">
+                        <h4>Margaret Wilson</h4>
+                        <span>Senior Citizen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section added -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Take Control of Your Health?</h2>
+            <p>Join thousands of patients who trust MediCare Pro for their healthcare needs</p>
+            <div class="cta-buttons">
+                <a href="Booking Appointment.html" class="btn btn-primary">
+                    <i class="fas fa-calendar-plus"></i> Book Appointment Now
+                </a>
+                <a href="Doctors.html" class="btn btn-outline">
+                    <i class="fas fa-user-md"></i> Find a Doctor
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+   
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>MediCare Pro</h3>
+                    <p>Your trusted platform for booking doctor appointments online. We connect patients with healthcare providers seamlessly.</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#hospitals"><i class="fas fa-chevron-right"></i> Hospitals</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#doctors"><i class="fas fa-chevron-right"></i> Find Doctors</a></li>
+                        <li><a href="#booking"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Departments</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Pediatrics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dermatology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Medical Street, Health City</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@medicarepro.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 8:00 PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Prakash MediCare Pro Hospital Booking System. All rights reserved. | <a href="#" style="color: #4ecdc4;">Privacy Policy</a> | <a href="#" style="color: #4ecdc4;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+     <script src="script.js">
+      
+    </script>
+</body>
+</html>

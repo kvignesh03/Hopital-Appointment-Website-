@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxCare Hospital | Premium Healthcare</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Internal CSS -->
+    <style>
+        :root {
+            --primary-purple: #6a0dad;
+            --light-purple: #9d4edd;
+            --soft-purple: #e6d4f7;
+            --dark-purple: #4a0072;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(106, 13, 173, 0.08);
+            padding: 1.2rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-purple) !important;
+        }
+        
+        .nav-link {
+            color: #555 !important;
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-purple) !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(106, 13, 173, 0.05) 0%, rgba(255, 255, 255, 1) 100%);
+            padding: 8rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.1) 0%, rgba(157, 78, 221, 0) 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            color: var(--dark-purple);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        /* Buttons */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(106, 13, 173, 0.25);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(106, 13, 173, 0.35);
+            color: white;
+        }
+        
+        .btn-secondary-custom {
+            background: transparent;
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary-custom:hover {
+            background: rgba(106, 13, 173, 0.05);
+            color: var(--primary-purple);
+        }
+        
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(106, 13, 173, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(106, 13, 173, 0.15);
+        }
+        
+        /* Section Styling */
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            color: var(--dark-purple);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--light-purple));
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .section-title.center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Doctor Cards */
+        .doctor-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .doctor-img {
+            height: 250px;
+            object-fit: cover;
+            object-position: top;
+        }
+        
+        /* Testimonials */
+        .testimonial-card {
+            border-radius: 15px;
+            padding: 2rem;
+            height: 100%;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .patient-name {
+            color: var(--primary-purple);
+            font-weight: 600;
+            margin-top: 1.5rem;
+        }
+        
+        /* Appointment Modal */
+        .appointment-modal {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(106, 13, 173, 0.2);
+        }
+        
+        .modal-header-custom {
+            background: linear-gradient(135deg, var(--primary-purple), var(--light-purple));
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 1.5rem 2rem;
+        }
+        
+        /* Form Styling */
+        .form-control-custom {
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            border-color: var(--light-purple);
+            box-shadow: 0 0 0 0.25rem rgba(157, 78, 221, 0.25);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-purple), var(--primary-purple));
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-heading {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="d-flex align-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-heart-pulse-fill me-2" viewBox="0 0 16 16">
+                        <path d="M1.475 9C2.702 10.348 4.779 12.5 8 12.5s5.298-2.152 6.525-3.5C12.298 7.652 10.221 5.5 8 5.5S2.702 7.652 1.475 9z"/>
+                        <path d="M.88 8C2.253 6.347 4.833 4.5 8 4.5c3.167 0 5.747 1.847 7.12 3.5-1.373 1.653-3.953 3.5-7.12 3.5-3.167 0-5.747-1.847-7.12-3.5z"/>
+                        <path d="M5.5 5.5a.5.5 0 0 1 .5.5v1.5H7a.5.5 0 0 1 0 1H6v1.5a.5.5 0 0 1-1 0V8H4a.5.5 0 0 1 0-1h1.5V6a.5.5 0 0 1 .5-.5z"/>
+                    </svg>
+                    LuxCare Hospital
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#doctors">Doctors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-primary-custom mt-2 mt-lg-0" id="bookAppointmentBtn">Book Appointment</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 fade-in-up">
+                    <h1 class="hero-title">Premium Healthcare with Compassion & Excellence</h1>
+                    <p class="hero-subtitle">LuxCare Hospital provides world-class medical services with state-of-the-art technology and a patient-centered approach. Your health is our priority.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button class="btn btn-primary-custom" id="heroBookBtn">Book Appointment</button>
+                        <button class="btn btn-secondary-custom">Our Services</button>
+                    </div>
+                    <div class="mt-5 d-flex flex-wrap gap-4">
+                        <div>
+                            <h3 class="fw-bold" style="color: var(--primary-purple);">250+</h3>
+                            <p class="text-muted">Expert Doctors</p>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold" style="color: var(--primary-purple);">50+</h3>
+                            <p class="text-muted">Medical Departments</p>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold" style="color: var(--primary-purple);">24/7</h3>
+                            <p class="text-muted">Emergency Care</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in-up">
+                    <div class="position-relative mt-5 mt-lg-0">
+                        <div class="glass-card p-4 p-md-5">
+                            <img src="https://images.unsplash.com/photo-1516549655669-df565bc4d3b5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Modern Hospital Interior" class="img-fluid rounded-3">
+                        </div>
+                        <div class="position-absolute top-0 start-0 translate-middle">
+                            <div class="bg-white rounded-circle p-3 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="var(--primary-purple)" class="bi bi-shield-check" viewBox="0 0 16 16">
+                                    <path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/>
+                                    <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5" id="services" style="background-color: var(--light-gray);">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title center">Our Premium Services</h2>
+                    <p class="text-muted">We offer a comprehensive range of medical services with cutting-edge technology and personalized care.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="mb-4">
+                            <div class="rounded-circle p-3 d-inline-block" style="background-color: rgba(106, 13, 173, 0.1);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="var(--primary-purple)" class="bi bi-heart-pulse" viewBox="0 0 16 16">
+                                    <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053.918 3.995.78 5.323 1.508 7H.43c-2.128-5.697 4.165-8.83 7.394-5.857.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17c3.23-2.974 9.522.159 7.394 5.856h-1.078c.728-1.677.59-3.005.108-3.947C13.486.878 10.4.28 8.717 2.01L8 2.748ZM6 7.5a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-1 0V8a.5.5 0 0 1 .5-.5Zm2.5 0a.5.5 0 0 1 .5.5v1.5a.5.5 0 0 1-1 0V8a.5.5 0 0 1 .5-.5Zm1 .5v1.5a.5.5 0 0 1-1 0V8a.5.5 0 0 1 1 0Z"/>
+                                    <path d="M2.5 8.5a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="mb-3">Cardiology</h4>
+                        <p class="text-muted">Advanced heart care with state-of-the-art diagnostic and treatment facilities for all cardiac conditions.</p>
+                        <a href="#" class="text-decoration-none" style="color: var(--primary-purple); font-weight: 500;">Learn More →</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="mb-4">
+                            <div class="rounded-circle p-3 d-inline-block" style="background-color: rgba(106, 13, 173, 0.1);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="var(--primary-purple)" class="bi bi-activity" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1h-3.15l-1.88 5.17a.5.5 0 0 1-.94 0L6 3.964 4.47 8.171A.5.5 0 0 1 4 8.5H.5a.5.5 0 0 1 0-1h3.15l1.88-5.17A.5.5 0 0 1 6 2Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="mb-3">Neurology</h4>
+                        <p class="text-muted">Comprehensive neurological care for disorders of the brain, spine, and nervous system.</p>
+                        <a href="#" class="text-decoration-none" style="color: var(--primary-purple); font-weight: 500;">Learn More →</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="mb-4">
+                            <div class="rounded-circle p-3 d-inline-block" style="background-color: rgba(106, 13, 173, 0.1);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="var(--primary-purple)" class="bi bi-eyedropper" viewBox="0 0 16 16">
+                                    <path d="M13.354.646a1.207 1.207 0 0 0-1.708 0L8.5 3.793l-.646-.647a.5.5 0 1 0-.708.708L8.293 5l-7.147 7.146A.5.5 0 0 0 1 12.5v1.793l-.854.854a.5.5 0 1 0 .708.707L1.707 15H3.5a.5.5 0 0 0 .354-.146L11 7.707l1.146 1.147a.5.5 0 0 0 .708-.708l-.647-.646 3.147-3.146a1.207 1.207 0 0 0 0-1.708l-2-2zM2 12.707l7-7L10.293 7l-7 7H2v-1.293z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h4 class="mb-3">Dermatology</h4>
+                        <p class="text-muted">Skin care treatments using the latest technology for all dermatological conditions.</p>
+                        <a href="#" class="text-decoration-none" style="color: var(--primary-purple); font-weight: 500;">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="py-5" id="doctors">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Meet Our Expert Doctors</h2>
+                    <p class="text-muted">Our team of highly qualified doctors is dedicated to providing the best medical care with compassion and expertise.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Sarah Johnson" class="img-fluid doctor-img">
+                        <div class="p-4">
+                            <h5 class="mb-1">Dr. Sarah Johnson</h5>
+                            <p class="text-muted mb-2">Cardiologist</p>
+                            <p class="small">15+ years of experience in interventional cardiology.</p>
+                            <button class="btn btn-sm btn-primary-custom mt-2" data-doctor="Dr. Sarah Johnson">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Michael Chen" class="img-fluid doctor-img">
+                        <div class="p-4">
+                            <h5 class="mb-1">Dr. Michael Chen</h5>
+                            <p class="text-muted mb-2">Neurologist</p>
+                            <p class="small">Specialist in stroke management and neurological disorders.</p>
+                            <button class="btn btn-sm btn-primary-custom mt-2" data-doctor="Dr. Michael Chen">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Robert Williams" class="img-fluid doctor-img">
+                        <div class="p-4">
+                            <h5 class="mb-1">Dr. Robert Williams</h5>
+                            <p class="text-muted mb-2">Orthopedic Surgeon</p>
+                            <p class="small">Expert in joint replacement and sports injuries.</p>
+                            <button class="btn btn-sm btn-primary-custom mt-2" data-doctor="Dr. Robert Williams">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card glass-card">
+                        <img src="https://images.unsplash.com/photo-1594824434340-7e7dfc37cabb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dr. Lisa Rodriguez" class="img-fluid doctor-img">
+                        <div class="p-4">
+                            <h5 class="mb-1">Dr. Lisa Rodriguez</h5>
+                            <p class="text-muted mb-2">Dermatologist</p>
+                            <p class="small">Specialist in cosmetic and medical dermatology.</p>
+                            <button class="btn btn-sm btn-primary-custom mt-2" data-doctor="Dr. Lisa Rodriguez">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5" id="testimonials" style="background-color: var(--soft-purple);">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title center">Patient Testimonials</h2>
+                    <p class="text-muted">Hear from our patients about their experiences at LuxCare Hospital.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card glass-card">
+                        <div class="mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="var(--primary-purple)" class="bi bi-quote" viewBox="0 0 16 16">
+                                <path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"The care I received at LuxCare was exceptional. Dr. Johnson was thorough, compassionate, and took the time to explain everything. The facilities are world-class."</p>
+                        <div class="patient-name">James Wilson</div>
+                        <div class="text-muted small">Cardiology Patient</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card glass-card">
+                        <div class="mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="var(--primary-purple)" class="bi bi-quote" viewBox="0 0 16 16">
+                                <path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"From the moment I walked in, I felt cared for. The staff was attentive, and Dr. Chen's expertise gave me confidence in my treatment plan. Highly recommend!"</p>
+                        <div class="patient-name">Maria Garcia</div>
+                        <div class="text-muted small">Neurology Patient</div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card glass-card">
+                        <div class="mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="var(--primary-purple)" class="bi bi-quote" viewBox="0 0 16 16">
+                                <path d="M12 12a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1h-1.388c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 9 7.558V11a1 1 0 0 0 1 1h2Zm-6 0a1 1 0 0 0 1-1V8.558a1 1 0 0 0-1-1H4.612c0-.351.021-.703.062-1.054.062-.372.166-.703.31-.992.145-.29.331-.517.559-.683.227-.186.516-.279.868-.279V3c-.579 0-1.085.124-1.52.372a3.322 3.322 0 0 0-1.085.992 4.92 4.92 0 0 0-.62 1.458A7.712 7.712 0 0 0 3 7.558V11a1 1 0 0 0 1 1h2Z"/>
+                            </svg>
+                        </div>
+                        <p class="testimonial-text">"The dermatology department at LuxCare transformed my skin. Dr. Rodriguez was knowledgeable and caring. The entire experience was premium."</p>
+                        <div class="patient-name">David Miller</div>
+                        <div class="text-muted small">Dermatology Patient</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5" id="contact">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title center">Contact Us</h2>
+                    <p class="text-muted">Get in touch with us for any inquiries or to schedule an appointment.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="glass-card p-4 p-md-5">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="me-3">
+                                        <div class="rounded-circle p-3" style="background-color: rgba(106, 13, 173, 0.1);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--primary-purple)" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                                                <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z"/>
+                                                <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Address</h5>
+                                        <p class="text-muted mb-0">123 Medical Avenue<br>Health District, HC 10101</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start mb-4">
+                                    <div class="me-3">
+                                        <div class="rounded-circle p-3" style="background-color: rgba(106, 13, 173, 0.1);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="var(--primary-purple)" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.644.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-1">Phone</h5>
+                                        <p class="text-muted mb-0">+1 (555) 123-4567<br>Emergency: +1 (555) 987-6543</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary-custom" id="contactBookBtn">Book an Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="footer-heading">LuxCare Hospital</h3>
+                    <p>Providing premium healthcare with compassion, expertise, and state-of-the-art technology since 2005.</p>
+                    <div class="mt-4">
+                        <a href="#" class="text-white me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-white me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+                                <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#services" class="text-white text-decoration-none">Services</a></li>
+                        <li class="mb-2"><a href="#doctors" class="text-white text-decoration-none">Doctors</a></li>
+                        <li class="mb-2"><a href="#testimonials" class="text-white text-decoration-none">Testimonials</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="footer-heading">Opening Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2 text-white">Monday - Friday: 8:00 AM - 8:00 PM</li>
+                        <li class="mb-2 text-white">Saturday: 9:00 AM - 5:00 PM</li>
+                        <li class="mb-2 text-white">Sunday: 10:00 AM - 4:00 PM</li>
+                        <li class="text-white">Emergency: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2023 LuxCare Hospital. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">Designed with <span style="color: #ff6b8b;">♥</span> for premium healthcare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content appointment-modal border-0">
+                <div class="modal-header modal-header-custom border-0">
+                    <h2 class="modal-title fs-4" id="appointmentModalLabel">Book an Appointment</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <form id="appointmentForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control form-control-custom" id="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control form-control-custom" id="phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control form-control-custom" id="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="department" class="form-label">Department *</label>
+                                <select class="form-select form-control-custom" id="department" required>
+                                    <option value="" selected disabled>Select Department</option>
+                                    <option value="Cardiology">Cardiology</option>
+                                    <option value="Neurology">Neurology</option>
+                                    <option value="Orthopedics">Orthopedics</option>
+                                    <option value="Dermatology">Dermatology</option>
+                                    <option value="Pediatrics">Pediatrics</option>
+                                    <option value="Oncology">Oncology</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="doctor" class="form-label">Preferred Doctor</label>
+                                <select class="form-select form-control-custom" id="doctor">
+                                    <option value="" selected>Any Available Doctor</option>
+                                    <option value="Dr. Sarah Johnson">Dr. Sarah Johnson</option>
+                                    <option value="Dr. Michael Chen">Dr. Michael Chen</option>
+                                    <option value="Dr. Robert Williams">Dr. Robert Williams</option>
+                                    <option value="Dr. Lisa Rodriguez">Dr. Lisa Rodriguez</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="date" class="form-label">Appointment Date *</label>
+                                <input type="date" class="form-control form-control-custom" id="date" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Additional Message</label>
+                                <textarea class="form-control form-control-custom" id="message" rows="4" placeholder="Please describe your symptoms or any specific requirements..."></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="submit" class="btn btn-primary-custom">Book Appointment</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Internal JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for appointment to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('date').value = tomorrow.toISOString().split('T')[0];
+            
+            // Modal triggers
+            const appointmentBtns = [
+                document.getElementById('bookAppointmentBtn'),
+                document.getElementById('heroBookBtn'),
+                document.getElementById('contactBookBtn')
+            ];
+            
+            const doctorBookBtns = document.querySelectorAll('[data-doctor]');
+            const appointmentModal = new bootstrap.Modal(document.getElementById('appointmentModal'));
+            
+            // Open modal function
+            function openAppointmentModal(doctorName = '') {
+                if (doctorName) {
+                    document.getElementById('doctor').value = doctorName;
+                    
+                    // Set department based on doctor
+                    if (doctorName.includes('Johnson')) {
+                        document.getElementById('department').value = 'Cardiology';
+                    } else if (doctorName.includes('Chen')) {
+                        document.getElementById('department').value = 'Neurology';
+                    } else if (doctorName.includes('Williams')) {
+                        document.getElementById('department').value = 'Orthopedics';
+                    } else if (doctorName.includes('Rodriguez')) {
+                        document.getElementById('department').value = 'Dermatology';
+                    }
+                }
+                appointmentModal.show();
+            }
+            
+            // Add event listeners to appointment buttons
+            appointmentBtns.forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', () => openAppointmentModal());
+                }
+            });
+            
+            // Add event listeners to doctor booking buttons
+            doctorBookBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const doctorName = this.getAttribute('data-doctor');
+                    openAppointmentModal(doctorName);
+                });
+            });
+            
+            // Form submission
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const department = document.getElementById('department').value;
+                const doctor = document.getElementById('doctor').value;
+                const date = document.getElementById('date').value;
+                const message = document.getElementById('message').value;
+                
+                // Basic validation
+                if (!name || !phone || !email || !department || !date) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                // In a real application, you would send this data to a server
+                // For this demo, we'll just show a success message
+                appointmentModal.hide();
+                
+                // Show success notification
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3';
+                alertDiv.style.zIndex = '9999';
+                alertDiv.innerHTML = `
+                    <strong>Appointment Booked Successfully!</strong><br>
+                    We have received your appointment request for ${date} with ${doctor || 'any available doctor'} in ${department}. 
+                    Our team will contact you at ${phone} or ${email} to confirm your appointment.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alertDiv);
+                
+                // Auto-remove alert after 8 seconds
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.parentNode.removeChild(alertDiv);
+                    }
+                }, 8000);
+                
+                // Reset form
+                document.getElementById('appointmentForm').reset();
+                document.getElementById('date').value = tomorrow.toISOString().split('T')[0];
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close navbar on mobile after clicking
+                        const navbarCollapse = document.querySelector('.navbar-collapse');
+                        if (navbarCollapse.classList.contains('show')) {
+                            const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                            bsCollapse.hide();
+                        }
+                    }
+                });
+            });
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                    navbar.style.boxShadow = '0 4px 20px rgba(106, 13, 173, 0.15)';
+                } else {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.boxShadow = '0 4px 20px rgba(106, 13, 173, 0.08)';
+                }
+            });
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.glass-card, .section-title').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
